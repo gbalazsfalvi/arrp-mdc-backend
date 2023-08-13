@@ -1,0 +1,166 @@
+openapi: 3.0.1
+info:
+  description: Api Documentation
+  version: "1.0"
+  title: Api Documentation
+  termsOfService: "urn:tos"
+  contact: { }
+  license:
+    name: Apache 2.0
+    url: "http://www.apache.org/licenses/LICENSE-2.0"
+servers:
+  - url: "{protocol}://{environment}:{port}/{base-path}"
+    variables:
+      protocol:
+        enum:
+          - http
+          - https
+        default: http
+      environment:
+        default: localhost
+        enum:
+          - localhost
+      port:
+        enum:
+          - "80"
+          - "8080"
+          - "8180"
+          - "8280"
+        default: "8080"
+      base-path:
+        default: translator/service
+paths:
+
+  #Authentication
+  /auth/login:
+    $ref: './auth/auth.yaml#/paths/~1auth~1login'
+  /auth/verify:
+    $ref: './auth/auth.yaml#/paths/~1auth~1verify'
+
+  # Active check
+  /activecheck/isalive:
+    $ref: './active-check/active-check.yaml#/paths/~1activecheck~1isalive'
+
+  #Administrator
+  /admin/page:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1page'
+  /admin/create:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1create'
+  /admin/modify:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1modify'
+  /admin/change-password:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1change-password'
+  /admin/reset-password:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1reset-password'
+  /admin/delete:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1delete'
+  /admin/changeexpiredPassword:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1changeexpiredPassword'
+  /admin/updatelanguage:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1updatelanguage'
+  /admin/updatetheme:
+    $ref: './administrator/admin.yaml#/paths/~1admin~1updatetheme'
+
+
+  #Language
+  /language/getall:
+    $ref: './language/language.yaml#/paths/~1language~1getall'
+  #Project
+  /project/page:
+    $ref: './project/project.yaml#/paths/~1project~1page'
+  /project/create:
+    $ref: './project/project.yaml#/paths/~1project~1create'
+  /project/modify:
+    $ref: './project/project.yaml#/paths/~1project~1modify'
+  /project/delete:
+    $ref: './project/project.yaml#/paths/~1project~1delete'
+  /project/add-language:
+    $ref: './project/project.yaml#/paths/~1project~1add-language'
+  /project/delete-language:
+    $ref: './project/project.yaml#/paths/~1project~1delete-language'
+  #Project-details
+  /project-details/page:
+    $ref: './project-details/project-details.yaml#/paths/~1project-details~1page'
+  /project-details/create:
+    $ref: './project-details/project-details.yaml#/paths/~1project-details~1create'
+  /project-details/modify:
+    $ref: './project-details/project-details.yaml#/paths/~1project-details~1modify'
+  /project-details/delete:
+    $ref: './project-details/project-details.yaml#/paths/~1project-details~1delete'
+  /project-details/export:
+    $ref: './project-details/project-details.yaml#/paths/~1project-details~1export'
+  /project-details/importfile:
+    $ref: './project-details/project-details.yaml#/paths/~1project-details~1importfile'
+
+  #Client-api
+  /client-api/get-file-transalte:
+    $ref: './client-api/client-api.yaml#/paths/~1client-api~1get-file-translate'
+
+  # users
+  /user/page:
+    $ref: './users/users.yaml#/paths/~1user~1page'
+  /user/modify:
+    $ref: './users/users.yaml#/paths/~1user~1modify'
+  /user/setmoney:
+    $ref: './users/users.yaml#/paths/~1user~1setmoney'
+  /user/delete:
+    $ref: './users/users.yaml#/paths/~1user~1delete'
+  /user/statistics:
+    $ref: './users/users.yaml#/paths/~1user~1statistics'
+  /user/total-stat:
+    $ref: './users/users.yaml#/paths/~1user~1total-stat'
+  /user/money-live-stat:
+    $ref: './users/users.yaml#/paths/~1user~1money-live-stat'
+  /user/online-live-stat:
+    $ref: './users/users.yaml#/paths/~1user~1online-live-stat'
+  /user/user-live-stat:
+    $ref: './users/users.yaml#/paths/~1user~1user-live-stat'
+  # banlist
+  /banlist/page:
+    $ref: './banlist/banlist.yaml#/paths/~1banlist~1page'
+  /banlist/create:
+    $ref: './banlist/banlist.yaml#/paths/~1banlist~1create'
+  /banlist/delete:
+    $ref: './banlist/banlist.yaml#/paths/~1banlist~1delete'
+
+  #Jobs
+
+  /jobs/page:
+    $ref: './jobs/jobs.yaml#/paths/~1jobs~1page'
+  /jobs/edit:
+    $ref: './jobs/jobs.yaml#/paths/~1jobs~1edit'
+  #Job grades
+
+  /jobgrades/page:
+    $ref: './jobgrades/jobgrades.yaml#/paths/~1jobgrades~1page'
+  /jobgrades/edit:
+    $ref: './jobgrades/jobgrades.yaml#/paths/~1jobgrades~1edit'
+
+  #Cars
+  /cars/page:
+    $ref: './cars/cars.yaml#/paths/~1cars~1page'
+  /cars/delete:
+    $ref: './cars/cars.yaml#/paths/~1cars~1delete'
+  /cars/change-plate:
+    $ref: './cars/cars.yaml#/paths/~1cars~1change-plate'
+
+  #Bank
+  /bank/page:
+    $ref: './bank/bank.yaml#/paths/~1bank~1page'
+
+  #inventory
+  /inventory/page:
+    $ref: './inventory/inventory.yaml#/paths/~1inventory~1page'
+
+  #Duty
+  /duty/page:
+    $ref: './duty/duty.yaml#/paths/~1duty~1page'
+  /duty/getall:
+    $ref: './duty/duty.yaml#/paths/~1duty~1getall'
+  /duty/create:
+    $ref: './duty/duty.yaml#/paths/~1duty~1create'
+
+
+  #Carshop
+  /carshop/page:
+    $ref: './carshop/carshop.yaml#/paths/~1carshop~1page'

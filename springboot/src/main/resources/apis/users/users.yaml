@@ -1,0 +1,402 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /user/page:
+    post:
+      description: 'User list'
+      tags:
+        - user-controller
+      operationId: pageUsers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageUsersRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageUsersResponse'
+  /user/modify:
+    post:
+      description: 'User modify'
+      tags:
+        - user-controller
+      operationId: modifyUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModifyUserRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModifyUserResponse'
+  /user/setmoney:
+    post:
+      description: 'Set user money to zero'
+      tags:
+        - user-controller
+      operationId: setMoney
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetMoneyRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SetMoneyResponse'
+  /user/delete:
+    post:
+      description: 'User delete'
+      tags:
+        - user-controller
+      operationId: deleteUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteUserRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteUserResponse'
+  /user/statistics:
+    post:
+      description: 'User statistics'
+      tags:
+        - user-controller
+      operationId: getStatistics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatisticsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatisticsResponse'
+  /user/total-stat:
+    post:
+      description: 'Total statistics'
+      tags:
+        - user-controller
+      operationId: getTotalStats
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TotalStatRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TotalStatResponse'
+  /user/money-live-stat:
+    post:
+      description: 'Money live statistics'
+      tags:
+        - user-controller
+      operationId: getMoneyStats
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetMoneyStatsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetMoneyStatsResponse'
+  /user/online-live-stat:
+    post:
+      description: 'Online live statistics'
+      tags:
+        - user-controller
+      operationId: getOnlineStats
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetOnlineStatsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetOnlineStatsResponse'
+  /user/user-live-stat:
+    post:
+      description: 'Online live statistics'
+      tags:
+        - user-controller
+      operationId: getUserStats
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetUserStatsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetUserStatsResponse'
+
+components:
+  schemas:
+    GetMoneyStatsRequest:
+      type: object
+      properties:
+        count:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    GetMoneyStatsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            moneyList:
+              type: array
+              items:
+                $ref: '#/components/schemas/MoneyCountDTO'
+            bankList:
+              type: array
+              items:
+                $ref: '#/components/schemas/MoneyCountDTO'
+    GetOnlineStatsRequest:
+      type: object
+      properties:
+        count:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    GetOnlineStatsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/MoneyCountDTO'
+    GetUserStatsRequest:
+      type: object
+      properties:
+        count:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    GetUserStatsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/MoneyCountDTO'
+    TotalStatRequest:
+      type: object
+      properties:
+        count:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    TotalStatResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            totalUsers:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalCars:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalMoney:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalBank:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalMale:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalFemale:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalUnknown:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalHouses:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalJobs:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalUnemployed:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalStored:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            totalUnique:
+              $ref: '../common/common.yaml#/components/schemas/count'
+    StatisticsRequest:
+      type: object
+      properties:
+        count:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    StatisticsResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          properties:
+            currentNumber:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            allNumber:
+              $ref: '../common/common.yaml#/components/schemas/count'
+            userList:
+              type: string
+    SetMoneyRequest:
+      type: object
+      required:
+        - user
+      properties:
+        secCode:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        identifier:
+          type: string
+    SetMoneyResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    ModifyUserRequest:
+      type: object
+      required:
+        - user
+      properties:
+        user:
+          $ref: '#/components/schemas/ModifyUserDTO'
+    ModifyUserResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    DeleteUserRequest:
+      type: object
+      properties:
+        id:
+          type: string
+    DeleteUserResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    PageUsersRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageUserSearch'
+    PageUserSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            ids:
+              type: array
+              minItems: 1
+              items:
+                type: string
+            firstName:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            lastName:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            job:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            admin:
+              type: boolean
+
+    PageUsersResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/UserDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
+    ModifyUserDTO:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          type: string
+        firstName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        lastName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        permissionLevel:
+          $ref: '../common/common.yaml#/components/schemas/groupId'
+        job:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        jobGrade:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        dateOfBirth:
+          type: string
+        sex:
+          type: string
+        warning:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    UserDTO:
+      type: object
+      properties:
+        identifier:
+          type: string
+        firstName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        lastName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        money:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        bank:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        group:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        permissionLevel:
+          $ref: '../common/common.yaml#/components/schemas/groupId'
+        job:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        jobGrade:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        dateOfBirth:
+          type: string
+        sex:
+          type: string
+        warning:
+          $ref: '../common/common.yaml#/components/schemas/count'
+    MoneyCountDTO:
+      type: object
+      properties:
+        amount:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        dateName:
+          type: string
+
+
