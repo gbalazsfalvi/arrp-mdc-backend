@@ -104,6 +104,10 @@ components:
               $ref: '../common/common.yaml#/components/schemas/description'
             carname:
               $ref: '../common/common.yaml#/components/schemas/description'
+            firstName:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            lastName:
+              $ref: '../common/common.yaml#/components/schemas/description'
     PageCarsResponse:
       allOf:
         - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
@@ -131,5 +135,7 @@ components:
           $ref: '../common/common.yaml#/components/schemas/name'
         carname:
           $ref: '../common/common.yaml#/components/schemas/description'
-
-
+        firstName:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        lastName:
+          $ref: '../common/common.yaml#/components/schemas/name'

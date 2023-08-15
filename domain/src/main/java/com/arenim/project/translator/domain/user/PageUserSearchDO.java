@@ -10,6 +10,8 @@ public class PageUserSearchDO {
 	private String lastName;
 	private Boolean admin;
 	private String job;
+	private List<String> jobs;
+	private String oneId;
 
 	public String getValue() {
 		return value;
@@ -57,5 +59,21 @@ public class PageUserSearchDO {
 
 	public void setJob(String job) {
 		this.job = job;
+	}
+
+	public List<String> getJobs() {
+		return jobs;
+	}
+
+	public void setJobs(List<String> jobs) {
+		this.jobs = jobs;
+	}
+
+	public String getOneId() {
+		return oneId;
+	}
+
+	public void setOneId(String oneId) {
+		this.oneId = oneId;
 	}
 }

@@ -5,13 +5,10 @@
 		SELECT
 		s.*,
 		admin.*
-		FROM AR_ADMIN_SESSION s
-		LEFT OUTER JOIN AR_ADMIN admin ON admin.ID = s.ADMIN_ID
+		FROM AR_MDT_USER_SESSION s
+		LEFT OUTER JOIN AR_MDT_USER admin ON admin.ID = s.ADMIN_ID
 		WHERE
 		1=1
-		<if test="sessionId != null">
-			AND s.SESSION_ID like #{sessionId}
-		</if>
 		<if test="adminId != null">
 			AND s.ADMIN_ID like #{adminId}
 		</if>
@@ -19,7 +16,7 @@
 
 
 	<insert id="insert">
-		INSERT INTO AR_ADMIN_SESSION (ID,
+		INSERT INTO AR_MDT_USER_SESSION (ID,
 								   SESSION_ID,
 								   ADMIN_ID,
 								   EXPIRY,
@@ -33,7 +30,7 @@
 				#{session.otpCounter})
 	</insert>
 	<update id="update">
-		UPDATE AR_ADMIN_SESSION
+		UPDATE AR_MDT_USER_SESSION
 		SET OTP_COUNTER=#{session.otpCounter},
 			EXPIRY=#{session.expiry}
 		WHERE SESSION_ID like #{session.sessionId}
@@ -41,7 +38,7 @@
 	</update>
 	<select id="existById" resultType="java.lang.Boolean">
 		SELECT COUNT(*) > 0
-		FROM AR_ADMIN
+		FROM AR_MDT_USER
 		WHERE ID = #{id}
 	</select>
 
@@ -54,12 +51,12 @@
 	</select>
 	<delete id="removeExpiredSessions">
 		DELETE
-		FROM AR_ADMIN_SESSION
+		FROM AR_MDT_USER_SESSION
 		WHERE EXPIRY &lt; CURRENT_TIMESTAMP
 	</delete>
 	<delete id="deleteAdminSession">
 		DELETE
-		FROM AR_ADMIN_SESSION
+		FROM AR_MDT_USER_SESSION
 		WHERE ADMIN_ID = ${adminId}
 	</delete>
 	<resultMap id="adminSessionMap" type="com.arenim.project.translator.domain.adminsession.AdminSessionDO">
@@ -80,6 +77,7 @@
 		<result property="created" column="CREATED"/>
 		<result property="passwordExpiry" column="PASSWORD_EXPIRED_UNTIL"/>
 		<result property="created" column="CREATED"/>
+		<result property="job" column="JOB"/>
 		<result property="role" column="ROLE"/>
 		<result property="password" column="PASSWORD"/>
 		<result property="language" column="LANGUAGE"/>

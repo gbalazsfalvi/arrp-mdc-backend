@@ -6,6 +6,7 @@ import com.arenim.project.translator.domain.cars.PageCarsSearchDO;
 import com.arenim.project.translator.domain.common.PagedData;
 import com.arenim.project.translator.domain.common.PagedRequest;
 
+import java.util.Collections;
 import java.util.List;
 
 public class CarDaoImpl implements CarDao {
@@ -18,7 +19,11 @@ public class CarDaoImpl implements CarDao {
 
 	@Override
 	public PagedData<CarsDO> pageCars(PagedRequest pagedRequest, PageCarsSearchDO searchParams) {
-		List<CarsDO> list = carDaoMapper.page(pagedRequest, searchParams);
+		var ids = carDaoMapper.getIds(pagedRequest, searchParams);
+		if (ids.isEmpty()) {
+			return new PagedData<>(Collections.emptyList(), 0L);
+		}
+		List<CarsDO> list = carDaoMapper.page(pagedRequest, ids);
 		Long totalCount = carDaoMapper.count(searchParams);
 		return new PagedData<>(list, totalCount);
 	}

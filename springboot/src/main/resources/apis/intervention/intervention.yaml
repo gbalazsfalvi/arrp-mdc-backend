@@ -1,0 +1,216 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /intervention/page:
+    post:
+      description: 'Intervention list'
+      tags:
+        - intervention-controller
+      operationId: pageInterventions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageInterventionRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageInterventionResponse'
+  /intervention/create:
+    post:
+      description: 'Create an Intervention '
+      tags:
+        - intervention-controller
+      operationId: createIntervention
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateInterventionRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateInterventionResponse'
+  /intervention/modify:
+    post:
+      description: 'Modify an Intervention '
+      tags:
+        - intervention-controller
+      operationId: modifyIntervention
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModifyInterventionRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModifyInterventionResponse'
+  /intervention/delete:
+    post:
+      description: 'Delete an Intervention '
+      tags:
+        - intervention-controller
+      operationId: deleteIntervention
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteInterventionRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteInterventionResponse'
+components:
+  schemas:
+    DeleteInterventionRequest:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    DeleteInterventionResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    ModifyInterventionRequest:
+      type: object
+      required:
+        - intervention
+      properties:
+        intervention:
+          $ref: '#/components/schemas/CreateInterventionDTO'
+    ModifyInterventionResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    CreateInterventionRequest:
+      type: object
+      required:
+        - intervention
+      properties:
+        intervention:
+          $ref: '#/components/schemas/CreateInterventionDTO'
+    CreateInterventionResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    PageInterventionRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageInterventionsSearch'
+    PageInterventionsSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            ids:
+              type: array
+              items:
+                $ref: '../common/common.yaml#/components/schemas/count'
+            idcard:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            job:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            policeman:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            type:
+              $ref: '../common/common.yaml#/components/schemas/name'
+            fromDate:
+              $ref: '../common/common.yaml#/components/schemas/dateTime'
+            toDate:
+              $ref: '../common/common.yaml#/components/schemas/dateTime'
+    PageInterventionResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/InterventionDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
+    InterventionDTO:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        idcard:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        job:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        policeman:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        type:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        interventionDate:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        location:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        title:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        description:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        result:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        imageLink:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        modifiedBy:
+          $ref: '../common/common.yaml#/components/schemas/description'
+    CreateInterventionDTO:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/count'
+        idcard:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        name:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        job:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        policeman:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        type:
+          $ref: '../common/common.yaml#/components/schemas/name'
+        interventionDate:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        location:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        title:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        description:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        result:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        imageLink:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        modifiedBy:
+          $ref: '../common/common.yaml#/components/schemas/description'

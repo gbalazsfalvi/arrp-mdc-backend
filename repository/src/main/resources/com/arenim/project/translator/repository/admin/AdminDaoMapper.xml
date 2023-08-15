@@ -3,12 +3,12 @@
 <mapper namespace="com.arenim.project.translator.repository.admin.AdminDaoMapper">
 
 	<insert id="create">
-		INSERT INTO AR_ADMIN (USERNAME,
+		INSERT INTO AR_MDT_USER (USERNAME,
 									  FIRSTNAME,
 									  LASTNAME,
-									  EMAIL,
 									  CREATED,
 									  ROLE,
+		                         	  JOB,
 									  PASSWORD,
 									  PASSWORD_EXPIRED_UNTIL,
 									  LANGUAGE,
@@ -16,9 +16,9 @@
 		VALUES (#{adminDO.username},
 				#{adminDO.firstName},
 				#{adminDO.lastName},
-				#{adminDO.email},
 				NOW(),
 				#{adminDO.role},
+		        #{adminDO.job},
 				#{password},
 				NOW(),
 				'HU',
@@ -27,43 +27,43 @@
 
 	<select id="page" resultMap="administratorMap">
 		SELECT *
-		FROM AR_ADMIN a
+		FROM AR_MDT_USER a
 		WHERE
 		<include refid="SEARCH_PARAMS"/>
 		<include refid="SORT"/>
 		LIMIT ${page.pageNumber * page.pageSize},#{page.pageSize}
 	</select>
 	<update id="updatePassword">
-		UPDATE AR_ADMIN
+		UPDATE AR_MDT_USER
 		SET PASSWORD=#{password},
 			PASSWORD_EXPIRED_UNTIL = null
 		WHERE ID = #{id}
 	</update>
 	<update id="resetPassword">
-		UPDATE AR_ADMIN
+		UPDATE AR_MDT_USER
 		SET PASSWORD=#{password},
 			PASSWORD_EXPIRED_UNTIL = NOW()
 		WHERE ID = #{id}
 	</update>
 	<select id="getById" resultMap="administratorMap">
 		SELECT *
-		FROM AR_ADMIN a
+		FROM AR_MDT_USER a
 		WHERE a.ID = #{id}
 	</select>
 	<select id="getByUsername" resultMap="administratorMap">
 		SELECT *
-		FROM AR_ADMIN a
+		FROM AR_MDT_USER a
 		WHERE a.USERNAME = #{username}
 	</select>
 	<select id="checkPassword" resultType="java.lang.String">
 		SELECT `PASSWORD`
-		FROM AR_ADMIN a
+		FROM AR_MDT_USER a
 		WHERE a.ID = #{id}
 	</select>
 
 	<select id="count" resultType="java.lang.Long">
 		SELECT COUNT(*)
-		FROM AR_ADMIN a
+		FROM AR_MDT_USER a
 		WHERE
 		<include refid="SEARCH_PARAMS"/>
 	</select>
@@ -77,13 +77,13 @@
 	</select>
 	<delete id="delete">
 		DELETE
-		FROM AR_ADMIN
+		FROM AR_MDT_USER
 		WHERE `ID` IN
 		<include refid="DELETE_IDS"/>
 	</delete>
 
 	<update id="modify">
-		UPDATE AR_ADMIN
+		UPDATE AR_MDT_USER
 		SET USERNAME  = #{admin.username, jdbcType=VARCHAR},
 			FIRSTNAME = #{admin.firstName, jdbcType=VARCHAR},
 			LASTNAME  = #{admin.lastName, jdbcType=VARCHAR},
@@ -91,12 +91,12 @@
 		WHERE ID = #{admin.id}
 	</update>
 	<update id="updateLanguage">
-		UPDATE AR_ADMIN
+		UPDATE AR_MDT_USER
 		SET LANGUAGE = #{language}
 		WHERE ID = #{adminId}
 	</update>
 	<update id="updateTheme">
-		UPDATE AR_ADMIN
+		UPDATE AR_MDT_USER
 		SET THEME = #{theme}
 		WHERE ID = #{adminId}
 	</update>
@@ -166,6 +166,7 @@
 		<result property="passwordExpiry" column="PASSWORD_EXPIRED_UNTIL"/>
 		<result property="created" column="CREATED"/>
 		<result property="role" column="ROLE"/>
+		<result property="job" column="JOB"/>
 		<result property="password" column="PASSWORD"/>
 		<result property="language" column="LANGUAGE"/>
 		<result property="theme" column="THEME"/>

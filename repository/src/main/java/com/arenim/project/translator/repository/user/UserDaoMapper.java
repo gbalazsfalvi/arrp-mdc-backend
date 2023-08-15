@@ -10,7 +10,7 @@ import org.apache.ibatis.annotations.Param;
 import java.util.List;
 
 public interface UserDaoMapper {
-	List<UserDO> page(@Param("page") PagedRequest page, @Param("param") PageUserSearchDO searchParams);
+	List<UserDO> page(@Param("page") PagedRequest page, @Param("ids") List<String> ids);
 
 	Long count(@Param("param") PageUserSearchDO searchParams);
 
@@ -53,4 +53,6 @@ public interface UserDaoMapper {
 	List<MoneyCountDO> getOnlineStats(@Param("count") Long count);
 
 	List<MoneyCountDO> getUserStats(@Param("count") Long count);
+
+	List<String> getIds(@Param("page") PagedRequest pagedRequest,@Param("param") PageUserSearchDO searchParams);
 }

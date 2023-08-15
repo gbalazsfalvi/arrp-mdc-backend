@@ -61,6 +61,8 @@ components:
           $ref: "../common/common.yaml#/components/schemas/email"
         role:
           $ref: "../common/common.yaml#/components/schemas/role"
+        job:
+          $ref: "../common/common.yaml#/components/schemas/name"
         ownedPermissions:
           type: array
           items:

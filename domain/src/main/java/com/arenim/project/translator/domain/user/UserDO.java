@@ -1,6 +1,7 @@
 package com.arenim.project.translator.domain.user;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class UserDO {
 	private String identifier;
@@ -15,6 +16,8 @@ public class UserDO {
 	private String dateOfBirth;
 	private String sex;
 	private Long warning;
+	private String phoneNumber;
+	private List<String> licenses;
 
 	public String getIdentifier() {
 		return identifier;
@@ -110,5 +113,21 @@ public class UserDO {
 
 	public void setWarning(Long warning) {
 		this.warning = warning;
+	}
+
+	public String getPhoneNumber() {
+		return phoneNumber;
+	}
+
+	public void setPhoneNumber(String phoneNumber) {
+		this.phoneNumber = phoneNumber;
+	}
+
+	public List<String> getLicenses() {
+		return licenses;
+	}
+
+	public void setLicenses(List<String> licenses) {
+		this.licenses = licenses;
 	}
 }

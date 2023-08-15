@@ -6,6 +6,8 @@ public class PageCarsSearchDO {
 	private String owner;
 	private String plate;
 	private String carname;
+	private String firstName;
+	private String lastName;
 
 	public String getValue() {
 		return value;
@@ -37,5 +39,21 @@ public class PageCarsSearchDO {
 
 	public void setCarname(String carname) {
 		this.carname = carname;
+	}
+
+	public String getFirstName() {
+		return firstName;
+	}
+
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
+	}
+
+	public String getLastName() {
+		return lastName;
+	}
+
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
 	}
 }

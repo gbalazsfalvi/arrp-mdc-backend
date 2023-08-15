@@ -11,6 +11,7 @@ import com.arenim.project.translator.domain.carshop.CarShopDao;
 import com.arenim.project.translator.domain.duty.DutyDao;
 import com.arenim.project.translator.domain.email.adminpassword.SendAdminPassword;
 import com.arenim.project.translator.domain.email.adminverification.SendAdminVerification;
+import com.arenim.project.translator.domain.intervention.InterventionDao;
 import com.arenim.project.translator.domain.inventory.InventoryDao;
 import com.arenim.project.translator.domain.jobgrades.JobGradesDao;
 import com.arenim.project.translator.domain.jobs.JobDao;
@@ -33,6 +34,8 @@ import com.arenim.project.translator.repository.carshop.CarShopDaoImpl;
 import com.arenim.project.translator.repository.carshop.CarShopDaoMapper;
 import com.arenim.project.translator.repository.duty.DutyDaoImpl;
 import com.arenim.project.translator.repository.duty.DutyDaoMapper;
+import com.arenim.project.translator.repository.intervention.InterventionDaoImpl;
+import com.arenim.project.translator.repository.intervention.InterventionDaoMapper;
 import com.arenim.project.translator.repository.inventory.InventoryDaoImpl;
 import com.arenim.project.translator.repository.inventory.InventoryDaoMapper;
 import com.arenim.project.translator.repository.jobgrades.JobGradesDaoImpl;
@@ -52,6 +55,7 @@ import com.arenim.project.translator.springboot.service.banlist.BanListService;
 import com.arenim.project.translator.springboot.service.cars.CarsService;
 import com.arenim.project.translator.springboot.service.carshop.CarShopService;
 import com.arenim.project.translator.springboot.service.duty.DutyService;
+import com.arenim.project.translator.springboot.service.intervention.InterventionService;
 import com.arenim.project.translator.springboot.service.inventory.InventoryService;
 import com.arenim.project.translator.springboot.service.jobgrades.JobGradesService;
 import com.arenim.project.translator.springboot.service.jobs.JobService;
@@ -71,8 +75,9 @@ public class ApplicationConfig {
 	@Bean
 	ValidateOtpToken validateOtpToken(OtpService otpService,
 									  OtpConfigParameter otpConfigParameter,
-									  AdminSessionDao adminSessionDao) {
-		return new ValidateOtpToken(otpService, otpConfigParameter, adminSessionDao);
+									  AdminSessionDao adminSessionDao,
+									  AdminDao adminDao) {
+		return new ValidateOtpToken(otpService, otpConfigParameter, adminSessionDao, adminDao);
 	}
 
 	@Bean
@@ -98,6 +103,11 @@ public class ApplicationConfig {
 	@Bean
 	public AdminApiDelegate adminApiDelegate(AdminDao adminDao, AdminAuthenticationManager adminAuthenticationManager, AdminSecurityManager adminSecurityManager, SendAdminPassword sendAdminPassword) {
 		return new AdminService(adminDao, adminAuthenticationManager, adminSecurityManager, sendAdminPassword);
+	}
+
+	@Bean
+	public InterventionApiDelegate interventionApiDelegate(InterventionDao interventionDao) {
+		return new InterventionService(interventionDao);
 	}
 
 	@Bean
@@ -162,6 +172,11 @@ public class ApplicationConfig {
 	@Bean
 	public AdminDao adminDao(AdminDaoMapper adminDaoMapper, AdminSecurityManager adminSecurityManager) {
 		return new AdminDaoImpl(adminDaoMapper, adminSecurityManager);
+	}
+
+	@Bean
+	public InterventionDao interventionDao(InterventionDaoMapper interventionDaoMapper) {
+		return new InterventionDaoImpl(interventionDaoMapper);
 	}
 
 	@Bean

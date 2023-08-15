@@ -14,49 +14,49 @@ import java.util.Optional;
 
 public class AdminSessionDaoImpl implements AdminSessionDao {
 
-    private AdminSessionDaoMapper adminSessionDaoMapper;
+	private AdminSessionDaoMapper adminSessionDaoMapper;
 
-    public AdminSessionDaoImpl(AdminSessionDaoMapper adminSessionDaoMapper) {
-        this.adminSessionDaoMapper = adminSessionDaoMapper;
-    }
+	public AdminSessionDaoImpl(AdminSessionDaoMapper adminSessionDaoMapper) {
+		this.adminSessionDaoMapper = adminSessionDaoMapper;
+	}
 
-    @Override
-    public void removeExpiredSessions() {
-        adminSessionDaoMapper.removeExpiredSessions();
-    }
-
-    @Override
-    public Optional<AdminSessionDO> get(String sessionId) {
-		Assert.notNull(sessionId, "AdminSession sessionId can not be null");
+	@Override
+	public void removeExpiredSessions() {
 		adminSessionDaoMapper.removeExpiredSessions();
-		Map<String, Object> params = Collections.singletonMap("sessionId", sessionId);
+	}
+
+	@Override
+	public Optional<AdminSessionDO> get(Long adminId) {
+		Assert.notNull(adminId, "AdminSession sessionId can not be null");
+		adminSessionDaoMapper.removeExpiredSessions();
+		Map<String, Object> params = Collections.singletonMap("adminId", adminId);
 		var adminSession = adminSessionDaoMapper.getSession(params);
 		return Optional.of(adminSession);
-    }
+	}
 
-    @Override
-    public void insertAdminSession(AdminSessionDO adminSessionDO) {
-        adminSessionDaoMapper.insert(adminSessionDO);
-    }
+	@Override
+	public void insertAdminSession(AdminSessionDO adminSessionDO) {
+		adminSessionDaoMapper.insert(adminSessionDO);
+	}
 
-    @Override
-    public AdminSessionDO getByAdminId(Long adminId) {
+	@Override
+	public AdminSessionDO getByAdminId(Long adminId) {
 		Assert.notNull(adminId, "AdminSession adminId can not be null");
 		adminSessionDaoMapper.removeExpiredSessions();
 		Map<String, Object> params = Collections.singletonMap("adminId", adminId);
 		return adminSessionDaoMapper.getSession(params);
-    }
+	}
 
-    @Override
-    public void deleteExistedAdminSession(Long adminId) {
-        adminSessionDaoMapper.deleteAdminSession(adminId);
-    }
+	@Override
+	public void deleteExistedAdminSession(Long adminId) {
+		adminSessionDaoMapper.deleteAdminSession(adminId);
+	}
 
-    @Override
-    public void update(AdminSessionDO adminSession) {
+	@Override
+	public void update(AdminSessionDO adminSession) {
 		adminSession.setExpiry(expiry());
 		adminSessionDaoMapper.update(adminSession);
-    }
+	}
 
 	private LocalDateTime expiry() {
 		long EXPIRY_SECONDS = 1800L;

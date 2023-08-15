@@ -3,7 +3,9 @@ package com.arenim.project.translator.repository.user;
 import com.arenim.project.translator.domain.common.PagedData;
 import com.arenim.project.translator.domain.common.PagedRequest;
 import com.arenim.project.translator.domain.user.*;
+import org.springframework.data.domain.Page;
 
+import java.util.Collections;
 import java.util.List;
 
 public class UserDaoImpl implements UserDao {
@@ -16,7 +18,11 @@ public class UserDaoImpl implements UserDao {
 
 	@Override
 	public PagedData<UserDO> pageUsers(PagedRequest pagedRequest, PageUserSearchDO searchParams) {
-		List<UserDO> list = userDaoMapper.page(pagedRequest, searchParams);
+		var ids = userDaoMapper.getIds(pagedRequest, searchParams);
+		if (ids.isEmpty()) {
+			return new PagedData<>(Collections.emptyList(), 0L);
+		}
+		List<UserDO> list = userDaoMapper.page(pagedRequest, ids);
 		Long totalCount = userDaoMapper.count(searchParams);
 		return new PagedData<>(list, totalCount);
 	}

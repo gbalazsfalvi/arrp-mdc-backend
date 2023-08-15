@@ -316,12 +316,18 @@ components:
               minItems: 1
               items:
                 type: string
+            oneId:
+              type: string
             firstName:
               $ref: '../common/common.yaml#/components/schemas/name'
             lastName:
               $ref: '../common/common.yaml#/components/schemas/name'
             job:
               $ref: '../common/common.yaml#/components/schemas/name'
+            jobs:
+              type: array
+              items:
+                $ref: '../common/common.yaml#/components/schemas/name'
             admin:
               type: boolean
 
@@ -391,6 +397,12 @@ components:
           type: string
         warning:
           $ref: '../common/common.yaml#/components/schemas/count'
+        phoneNumber:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        licenses:
+          type: array
+          items:
+            $ref: '../common/common.yaml#/components/schemas/description'
     MoneyCountDTO:
       type: object
       properties:

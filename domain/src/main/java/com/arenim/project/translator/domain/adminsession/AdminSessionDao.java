@@ -5,7 +5,7 @@ import java.util.Optional;
 
 public interface AdminSessionDao {
     void removeExpiredSessions();
-    Optional<AdminSessionDO> get(String sessionId);
+	Optional<AdminSessionDO> get(Long sessionId);
     void insertAdminSession(AdminSessionDO adminSessionDO);
     AdminSessionDO getByAdminId(Long id);
 

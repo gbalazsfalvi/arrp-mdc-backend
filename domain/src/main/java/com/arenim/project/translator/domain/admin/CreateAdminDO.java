@@ -8,7 +8,7 @@ public class CreateAdminDO {
 	private Long role;
 	private String email;
 	private String password;
-
+	private String job;
 
 
 	public String getUsername() {
@@ -57,5 +57,13 @@ public class CreateAdminDO {
 
 	public void setPassword(String password) {
 		this.password = password;
+	}
+
+	public String getJob() {
+		return job;
+	}
+
+	public void setJob(String job) {
+		this.job = job;
 	}
 }

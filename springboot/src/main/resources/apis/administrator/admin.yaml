@@ -325,7 +325,6 @@ components:
         - firstName
         - lastName
         - role
-        - email
         - password
       properties:
         username:
@@ -336,8 +335,8 @@ components:
           $ref: '../common/common.yaml#/components/schemas/name'
         role:
           $ref: '../common/common.yaml#/components/schemas/role'
-        email:
-          $ref: '../common/common.yaml#/components/schemas/email'
+        job:
+          $ref: '../common/common.yaml#/components/schemas/name'
         password:
           $ref: '../common/common.yaml#/components/schemas/password'
     ModifyAdminDTO:

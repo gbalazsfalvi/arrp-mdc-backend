@@ -17,7 +17,7 @@ public class AdminDO {
 	private List<OwnedPermissionDO> ownedPermissions;
 	private String language;
 	private String theme;
-
+	private String job;
 
 	public Long getId() {
 		return id;
@@ -121,5 +121,13 @@ public class AdminDO {
 
 	public void setTheme(String theme) {
 		this.theme = theme;
+	}
+
+	public String getJob() {
+		return job;
+	}
+
+	public void setJob(String job) {
+		this.job = job;
 	}
 }

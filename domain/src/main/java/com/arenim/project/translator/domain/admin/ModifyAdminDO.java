@@ -14,6 +14,7 @@ public class ModifyAdminDO {
 	private String email;
 	private LocalDateTime passwordExpiry;
 	private List<Long> permissionIds;
+	private String job;
 
 	public String getUsername() {
 		return username;
@@ -93,5 +94,13 @@ public class ModifyAdminDO {
 
 	public void setPermissionIds(List<Long> permissionIds) {
 		this.permissionIds = permissionIds;
+	}
+
+	public String getJob() {
+		return job;
+	}
+
+	public void setJob(String job) {
+		this.job = job;
 	}
 }

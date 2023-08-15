@@ -23,10 +23,10 @@ servers:
       port:
         enum:
           - "80"
-          - "8080"
+          - "8081"
           - "8180"
           - "8280"
-        default: "8080"
+        default: "8081"
       base-path:
         default: translator/service
 paths:
@@ -164,3 +164,14 @@ paths:
   #Carshop
   /carshop/page:
     $ref: './carshop/carshop.yaml#/paths/~1carshop~1page'
+
+
+  #Intevention
+  /intervention/page:
+    $ref: './intervention/intervention.yaml#/paths/~1intervention~1page'
+  /intervention/create:
+    $ref: './intervention/intervention.yaml#/paths/~1intervention~1create'
+  /intervention/modify:
+    $ref: './intervention/intervention.yaml#/paths/~1intervention~1modify'
+  /intervention/delete:
+    $ref: './intervention/intervention.yaml#/paths/~1intervention~1delete'

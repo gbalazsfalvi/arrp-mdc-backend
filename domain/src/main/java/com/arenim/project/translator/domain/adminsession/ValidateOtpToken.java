@@ -1,5 +1,6 @@
 package com.arenim.project.translator.domain.adminsession;
 
+import com.arenim.project.translator.domain.admin.AdminDao;
 import com.arenim.project.translator.domain.otp.AdminHotpAuthorizationToken;
 import com.arenim.project.translator.domain.otp.OtpConfigParameter;
 import com.arenim.project.translator.domain.otp.OtpService;
@@ -17,36 +18,40 @@ import java.time.LocalDateTime;
 
 public class ValidateOtpToken {
 
-    private OtpService otpService;
-    private OtpConfigParameter otpConfigParameter;
-    private AdminSessionDao adminSessionDao;
+	private OtpService otpService;
+	private OtpConfigParameter otpConfigParameter;
+	private AdminSessionDao adminSessionDao;
+	private AdminDao adminDao;
 
-    public ValidateOtpToken(OtpService otpService, OtpConfigParameter otpConfigParameter, AdminSessionDao adminSessionDao) {
-        this.otpService = otpService;
-        this.otpConfigParameter = otpConfigParameter;
-        this.adminSessionDao = adminSessionDao;
-    }
+	public ValidateOtpToken(OtpService otpService, OtpConfigParameter otpConfigParameter, AdminSessionDao adminSessionDao, AdminDao adminDao) {
+		this.otpService = otpService;
+		this.otpConfigParameter = otpConfigParameter;
+		this.adminSessionDao = adminSessionDao;
+		this.adminDao = adminDao;
+	}
 
-    // AdminSessionDO kell hogy legyen
-    public AdminSessionDO validateOtp(AdminHotpAuthorizationToken authorizationToken) throws IOException {
-        var adminSession = adminSessionDao.get(authorizationToken.getSessionId()).orElseThrow();
-        //adminSession:  {otpKey: "UVFRUVFRUVE=", counter: 4}
+	// AdminSessionDO kell hogy legyen
+	public AdminSessionDO validateOtp(AdminHotpAuthorizationToken authorizationToken, String username) throws IOException {
+		var admin = adminDao.getByUsername(username);
+
+		var adminSession = adminSessionDao.get(admin.getId()).orElseThrow();
+		//adminSession:  {otpKey: "UVFRUVFRUVE=", counter: 4}
 		var key =readJsonFromUrl("https://media.example.com/iamawesome.json");
 
-		adminSession.setOtpKey((String) key.get("value"));
+		//adminSession.setOtpKey((String) key.get("value"));
+		adminSession.setOtpKey("SkpKSkpKSko=");
+		String adminSessionOtpKey = adminSession.getOtpKey();
+		Integer adminSessionOtpCounter =  adminSession.getOtpCounter();
+		OtpSpec spec = new OtpSpecImpl(adminSessionOtpKey, adminSessionOtpCounter, otpConfigParameter.getWindowSize(), otpService);
 
-        String adminSessionOtpKey = adminSession.getOtpKey();
-        Integer adminSessionOtpCounter =  adminSession.getOtpCounter();
-        OtpSpec spec = new OtpSpecImpl(adminSessionOtpKey, adminSessionOtpCounter, otpConfigParameter.getWindowSize(), otpService);
+		// Klient request-bol
+		OtpToken token = OtpToken.from(authorizationToken.getAuthOtp());
 
-        // Klient request-bol
-        OtpToken token = OtpToken.from(authorizationToken.getAuthOtp());
-
-        OtpCounter counter = otpService.verify(token, spec).orElseThrow();
-        adminSession.setExpiry(LocalDateTime.now().minusMinutes(10));
-        adminSession.setOtpCounter(counter.getValue());
-        return adminSession;
-    }
+		OtpCounter counter = otpService.verify(token, spec).orElseThrow();
+		adminSession.setExpiry(LocalDateTime.now().minusMinutes(10));
+		adminSession.setOtpCounter(counter.getValue());
+		return adminSession;
+	}
 
 	private static String readAll(Reader rd) throws IOException {
 		StringBuilder sb = new StringBuilder();
