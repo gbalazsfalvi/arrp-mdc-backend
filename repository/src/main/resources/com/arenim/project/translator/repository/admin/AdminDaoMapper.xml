@@ -9,6 +9,7 @@
 									  CREATED,
 									  ROLE,
 		                         	  JOB,
+		                         	  TRAINER,
 									  PASSWORD,
 									  PASSWORD_EXPIRED_UNTIL,
 									  LANGUAGE,
@@ -19,6 +20,7 @@
 				NOW(),
 				#{adminDO.role},
 		        #{adminDO.job},
+				#{adminDO.trainer},
 				#{password},
 				NOW(),
 				'HU',
@@ -87,7 +89,9 @@
 		SET USERNAME  = #{admin.username, jdbcType=VARCHAR},
 			FIRSTNAME = #{admin.firstName, jdbcType=VARCHAR},
 			LASTNAME  = #{admin.lastName, jdbcType=VARCHAR},
-			EMAIL     = #{admin.email, jdbcType=VARCHAR}
+			EMAIL     = #{admin.email, jdbcType=VARCHAR},
+			TRAINER     = #{admin.trainer, jdbcType=VARCHAR},
+			JOB     = #{admin.job, jdbcType=VARCHAR}
 		WHERE ID = #{admin.id}
 	</update>
 	<update id="updateLanguage">
@@ -167,6 +171,7 @@
 		<result property="created" column="CREATED"/>
 		<result property="role" column="ROLE"/>
 		<result property="job" column="JOB"/>
+		<result property="trainer" column="TRAINER"/>
 		<result property="password" column="PASSWORD"/>
 		<result property="language" column="LANGUAGE"/>
 		<result property="theme" column="THEME"/>

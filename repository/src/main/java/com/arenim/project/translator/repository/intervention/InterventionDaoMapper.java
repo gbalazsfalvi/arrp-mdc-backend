@@ -19,5 +19,5 @@ public interface InterventionDaoMapper {
 
 	void modify(@Param("request") CreateInterventionDO request);
 
-	void delete(@Param("request") Long id);
+	void delete(@Param("id") Long id);
 }

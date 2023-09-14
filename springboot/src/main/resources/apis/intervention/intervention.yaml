@@ -178,11 +178,11 @@ components:
         title:
           $ref: '../common/common.yaml#/components/schemas/description'
         description:
-          $ref: '../common/common.yaml#/components/schemas/description'
+          type: string
         result:
           $ref: '../common/common.yaml#/components/schemas/description'
         imageLink:
-          $ref: '../common/common.yaml#/components/schemas/description'
+          type: string
         modifiedBy:
           $ref: '../common/common.yaml#/components/schemas/description'
     CreateInterventionDTO:
@@ -207,10 +207,10 @@ components:
         title:
           $ref: '../common/common.yaml#/components/schemas/description'
         description:
-          $ref: '../common/common.yaml#/components/schemas/description'
+          type: string
         result:
           $ref: '../common/common.yaml#/components/schemas/description'
         imageLink:
-          $ref: '../common/common.yaml#/components/schemas/description'
+          type: string
         modifiedBy:
           $ref: '../common/common.yaml#/components/schemas/description'

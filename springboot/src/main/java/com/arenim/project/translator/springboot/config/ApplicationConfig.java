@@ -11,6 +11,7 @@ import com.arenim.project.translator.domain.carshop.CarShopDao;
 import com.arenim.project.translator.domain.duty.DutyDao;
 import com.arenim.project.translator.domain.email.adminpassword.SendAdminPassword;
 import com.arenim.project.translator.domain.email.adminverification.SendAdminVerification;
+import com.arenim.project.translator.domain.files.FilesDao;
 import com.arenim.project.translator.domain.intervention.InterventionDao;
 import com.arenim.project.translator.domain.inventory.InventoryDao;
 import com.arenim.project.translator.domain.jobgrades.JobGradesDao;
@@ -19,6 +20,7 @@ import com.arenim.project.translator.domain.otp.DefaultOtpService;
 import com.arenim.project.translator.domain.otp.OtpConfigParameter;
 import com.arenim.project.translator.domain.otp.OtpService;
 import com.arenim.project.translator.domain.otp.RandomSource;
+import com.arenim.project.translator.domain.trainer.TrainerDao;
 import com.arenim.project.translator.domain.user.UserDao;
 import com.arenim.project.translator.repository.admin.AdminDaoImpl;
 import com.arenim.project.translator.repository.admin.AdminDaoMapper;
@@ -34,6 +36,8 @@ import com.arenim.project.translator.repository.carshop.CarShopDaoImpl;
 import com.arenim.project.translator.repository.carshop.CarShopDaoMapper;
 import com.arenim.project.translator.repository.duty.DutyDaoImpl;
 import com.arenim.project.translator.repository.duty.DutyDaoMapper;
+import com.arenim.project.translator.repository.files.FilesDaoImpl;
+import com.arenim.project.translator.repository.files.FilesDaoMapper;
 import com.arenim.project.translator.repository.intervention.InterventionDaoImpl;
 import com.arenim.project.translator.repository.intervention.InterventionDaoMapper;
 import com.arenim.project.translator.repository.inventory.InventoryDaoImpl;
@@ -42,6 +46,8 @@ import com.arenim.project.translator.repository.jobgrades.JobGradesDaoImpl;
 import com.arenim.project.translator.repository.jobgrades.JobGradesDaoMapper;
 import com.arenim.project.translator.repository.jobs.JobDaoImpl;
 import com.arenim.project.translator.repository.jobs.JobDaoMapper;
+import com.arenim.project.translator.repository.trainer.TrainerDaoImpl;
+import com.arenim.project.translator.repository.trainer.TrainerDaoMapper;
 import com.arenim.project.translator.repository.user.UserDaoImpl;
 import com.arenim.project.translator.repository.user.UserDaoMapper;
 import com.arenim.project.translator.springboot.api.*;
@@ -55,10 +61,12 @@ import com.arenim.project.translator.springboot.service.banlist.BanListService;
 import com.arenim.project.translator.springboot.service.cars.CarsService;
 import com.arenim.project.translator.springboot.service.carshop.CarShopService;
 import com.arenim.project.translator.springboot.service.duty.DutyService;
+import com.arenim.project.translator.springboot.service.files.FilesService;
 import com.arenim.project.translator.springboot.service.intervention.InterventionService;
 import com.arenim.project.translator.springboot.service.inventory.InventoryService;
 import com.arenim.project.translator.springboot.service.jobgrades.JobGradesService;
 import com.arenim.project.translator.springboot.service.jobs.JobService;
+import com.arenim.project.translator.springboot.service.trainer.TrainerService;
 import com.arenim.project.translator.springboot.service.user.UserService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -110,6 +118,15 @@ public class ApplicationConfig {
 		return new InterventionService(interventionDao);
 	}
 
+	@Bean
+	public FilesApiDelegate filesApiDelegate(FilesDao filesDao) {
+		return new FilesService(filesDao);
+	}
+
+	@Bean
+	public TrainerApiDelegate trainerApiDelegate(TrainerDao trainerDao) {
+		return new TrainerService(trainerDao);
+	}
 	@Bean
 	public UserApiDelegate userApiDelegate(UserDao userDao) {
 		return new UserService(userDao);
@@ -177,6 +194,16 @@ public class ApplicationConfig {
 	@Bean
 	public InterventionDao interventionDao(InterventionDaoMapper interventionDaoMapper) {
 		return new InterventionDaoImpl(interventionDaoMapper);
+	}
+
+	@Bean
+	public FilesDao filesDao(FilesDaoMapper filesDaoMapper) {
+		return new FilesDaoImpl(filesDaoMapper);
+	}
+
+	@Bean
+	public TrainerDao trainerDao(TrainerDaoMapper trainerDaoMapper) {
+		return new TrainerDaoImpl(trainerDaoMapper);
 	}
 
 	@Bean

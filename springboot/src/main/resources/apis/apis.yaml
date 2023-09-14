@@ -175,3 +175,27 @@ paths:
     $ref: './intervention/intervention.yaml#/paths/~1intervention~1modify'
   /intervention/delete:
     $ref: './intervention/intervention.yaml#/paths/~1intervention~1delete'
+
+    #Intevention
+  /files/page:
+    $ref: './files/files.yaml#/paths/~1files~1page'
+  /files/create:
+    $ref: './files/files.yaml#/paths/~1files~1create'
+  /files/modify:
+    $ref: './files/files.yaml#/paths/~1files~1modify'
+  /files/delete:
+    $ref: './files/files.yaml#/paths/~1files~1delete'
+  /files/check-code:
+    $ref: './files/files.yaml#/paths/~1files~1check-code'
+  /files/modify-secret:
+    $ref: './files/files.yaml#/paths/~1files~1modify-secret'
+
+  #trainer
+  /trainer/page:
+    $ref: './trainer/trainer.yaml#/paths/~1trainer~1page'
+  /trainer/create:
+    $ref: './trainer/trainer.yaml#/paths/~1trainer~1create'
+  /trainer/modify:
+    $ref: './trainer/trainer.yaml#/paths/~1trainer~1modify'
+  /trainer/delete:
+    $ref: './trainer/trainer.yaml#/paths/~1trainer~1delete'

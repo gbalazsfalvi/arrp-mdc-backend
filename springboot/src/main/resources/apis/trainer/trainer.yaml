@@ -1,0 +1,165 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /trainer/page:
+    post:
+      description: 'Trainer list'
+      tags:
+        - trainer-controller
+      operationId: pageTrainers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageTrainersRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageTrainersResponse'
+  /trainer/delete:
+    post:
+      description: 'Delete trainers'
+      tags:
+        - trainer-controller
+      operationId: deleteTrainers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteTrainersRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteTrainersResponse'
+  /trainer/create:
+    post:
+      description: 'Create trainers'
+      tags:
+        - trainer-controller
+      operationId: createTrainers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTrainersRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateTrainersResponse'
+  /trainer/modify:
+    post:
+      description: 'Modify trainers'
+      tags:
+        - trainer-controller
+      operationId: modifyTrainers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModifyTrainersRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModifyTrainersResponse'
+components:
+  schemas:
+    PageTrainersRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageTrainersSearch'
+    PageTrainersSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            ids:
+              type: array
+              items:
+                $ref: '../common/common.yaml#/components/schemas/count'
+            policeman:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            job:
+              $ref: '../common/common.yaml#/components/schemas/description'
+    PageTrainersResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/TrainersDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
+    DeleteTrainersRequest:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    DeleteTrainersResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    CreateTrainersRequest:
+      type: object
+      required:
+        - id
+      properties:
+        createTrainers:
+          $ref: '#/components/schemas/TrainersDTO'
+    CreateTrainersResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    ModifyTrainersRequest:
+      type: object
+      required:
+        - id
+      properties:
+        createTrainers:
+          $ref: '#/components/schemas/TrainersDTO'
+    ModifyTrainersResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    TrainersDTO:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        policeman:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        job:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        title:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        description:
+          type: string
+        created:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'

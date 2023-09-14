@@ -39,8 +39,8 @@
 	</update>
 	<delete id="delete">
 		DELETE
-		FROM AR_MDT_INTERVENTIONS a
-		WHERE id = #{idó}
+		FROM AR_MDT_INTERVENTIONS
+		WHERE ID = #{id}
 	</delete>
 
 	<select id="getIds" resultType="java.lang.Long">

@@ -63,6 +63,8 @@ components:
           $ref: "../common/common.yaml#/components/schemas/role"
         job:
           $ref: "../common/common.yaml#/components/schemas/name"
+        trainer:
+          type: boolean
         ownedPermissions:
           type: array
           items:

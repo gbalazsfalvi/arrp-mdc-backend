@@ -7,10 +7,12 @@ import com.arenim.project.translator.repository.banlist.BanListDaoMapper;
 import com.arenim.project.translator.repository.cars.CarDaoMapper;
 import com.arenim.project.translator.repository.carshop.CarShopDaoMapper;
 import com.arenim.project.translator.repository.duty.DutyDaoMapper;
+import com.arenim.project.translator.repository.files.FilesDaoMapper;
 import com.arenim.project.translator.repository.intervention.InterventionDaoMapper;
 import com.arenim.project.translator.repository.inventory.InventoryDaoMapper;
 import com.arenim.project.translator.repository.jobgrades.JobGradesDaoMapper;
 import com.arenim.project.translator.repository.jobs.JobDaoMapper;
+import com.arenim.project.translator.repository.trainer.TrainerDaoMapper;
 import com.arenim.project.translator.repository.user.UserDaoMapper;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
@@ -116,5 +118,15 @@ public class DbConfig {
 	@Bean
 	public InterventionDaoMapper interventionDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
 		return sqlSessionTemplate.getMapper(InterventionDaoMapper.class);
+	}
+
+	@Bean
+	public FilesDaoMapper filesDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
+		return sqlSessionTemplate.getMapper(FilesDaoMapper.class);
+	}
+
+	@Bean
+	public TrainerDaoMapper trainerDaoMapper(@Qualifier("translatorSqlSessionTemplate") SqlSessionTemplate sqlSessionTemplate) {
+		return sqlSessionTemplate.getMapper(TrainerDaoMapper.class);
 	}
 }

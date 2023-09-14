@@ -15,6 +15,7 @@ public class ModifyAdminDO {
 	private LocalDateTime passwordExpiry;
 	private List<Long> permissionIds;
 	private String job;
+	private Boolean trainer;
 
 	public String getUsername() {
 		return username;
@@ -102,5 +103,13 @@ public class ModifyAdminDO {
 
 	public void setJob(String job) {
 		this.job = job;
+	}
+
+	public Boolean getTrainer() {
+		return trainer;
+	}
+
+	public void setTrainer(Boolean trainer) {
+		this.trainer = trainer;
 	}
 }

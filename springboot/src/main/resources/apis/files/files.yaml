@@ -1,0 +1,251 @@
+openapi: 3.0.0
+info:
+  description: Api Documentation
+  title: Api Documentation
+  version: "1.0"
+
+paths:
+  /files/page:
+    post:
+      description: 'Files list'
+      tags:
+        - files-controller
+      operationId: pageFiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageFilesRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageFilesResponse'
+  /files/delete:
+    post:
+      description: 'Delete files'
+      tags:
+        - files-controller
+      operationId: deleteFiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteFilesRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteFilesResponse'
+  /files/create:
+    post:
+      description: 'Create files'
+      tags:
+        - files-controller
+      operationId: createFiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFilesRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateFilesResponse'
+  /files/modify:
+    post:
+      description: 'Modify files'
+      tags:
+        - files-controller
+      operationId: modifyFiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModifyFilesRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModifyFilesResponse'
+  /files/check-code:
+    post:
+      description: 'Modify files'
+      tags:
+        - files-controller
+      operationId: checkCode
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckCodeRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckCodeResponse'
+  /files/modify-secret:
+    post:
+      description: 'Modify files'
+      tags:
+        - files-controller
+      operationId: modifySecret
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModifySecretRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModifySecretResponse'
+components:
+  schemas:
+    PageFilesRequest:
+      type: object
+      required:
+        - page
+        - search
+      properties:
+        page:
+          $ref: '../common/common.yaml#/components/schemas/PageData'
+        search:
+          $ref: '#/components/schemas/PageFilesSearch'
+    PageFilesSearch:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/PageValueSearch'
+        - type: object
+          properties:
+            ids:
+              type: array
+              items:
+                $ref: '../common/common.yaml#/components/schemas/count'
+            policeman:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            job:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            secret:
+              type: boolean
+            secretCode:
+              type: boolean
+            title:
+              $ref: '../common/common.yaml#/components/schemas/description'
+            description:
+              type: string
+            create:
+              $ref: '../common/common.yaml#/components/schemas/dateTime'
+            lastModified:
+              $ref: '../common/common.yaml#/components/schemas/dateTime'
+            modifiedBy:
+              $ref: '../common/common.yaml#/components/schemas/description'
+    PageFilesResponse:
+      allOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+        - type: object
+          required:
+            - data
+            - totalCount
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/FilesDTO'
+            totalCount:
+              description: Return total records by search rules
+              type: integer
+              format: int64
+    DeleteFilesRequest:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+    DeleteFilesResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    CheckCodeRequest:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        code:
+          $ref: '../common/common.yaml#/components/schemas/description'
+    CheckCodeResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    ModifySecretRequest:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        code:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        newCode:
+          $ref: '../common/common.yaml#/components/schemas/description'
+    ModifySecretResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    CreateFilesRequest:
+      type: object
+      required:
+        - id
+      properties:
+        createFiles:
+          $ref: '#/components/schemas/FilesDTO'
+    CreateFilesResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    ModifyFilesRequest:
+      type: object
+      required:
+        - id
+      properties:
+        createFiles:
+          $ref: '#/components/schemas/FilesDTO'
+    ModifyFilesResponse:
+      oneOf:
+        - $ref: '../common/common.yaml#/components/schemas/ResponseBase'
+    FilesDTO:
+      type: object
+      properties:
+        id:
+          $ref: '../common/common.yaml#/components/schemas/id'
+        policeman:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        job:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        secret:
+          type: boolean
+        title:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        description:
+          type: string
+        secretCode:
+          type: string
+        created:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        lastModified:
+          $ref: '../common/common.yaml#/components/schemas/dateTime'
+        modifiedBy:
+          $ref: '../common/common.yaml#/components/schemas/description'
+        hasSecretCode:
+          type: boolean

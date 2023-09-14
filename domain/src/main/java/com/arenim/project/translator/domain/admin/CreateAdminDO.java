@@ -9,6 +9,7 @@ public class CreateAdminDO {
 	private String email;
 	private String password;
 	private String job;
+	private Boolean trainer;
 
 
 	public String getUsername() {
@@ -65,5 +66,13 @@ public class CreateAdminDO {
 
 	public void setJob(String job) {
 		this.job = job;
+	}
+
+	public Boolean getTrainer() {
+		return trainer;
+	}
+
+	public void setTrainer(Boolean trainer) {
+		this.trainer = trainer;
 	}
 }

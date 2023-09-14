@@ -18,6 +18,7 @@ public class AdminDO {
 	private String language;
 	private String theme;
 	private String job;
+	private Boolean trainer;
 
 	public Long getId() {
 		return id;
@@ -129,5 +130,13 @@ public class AdminDO {
 
 	public void setJob(String job) {
 		this.job = job;
+	}
+
+	public Boolean getTrainer() {
+		return trainer;
+	}
+
+	public void setTrainer(Boolean trainer) {
+		this.trainer = trainer;
 	}
 }
