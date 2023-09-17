@@ -34,8 +34,8 @@ public class JsonReader {
 
 	public static void main(String[] args) throws IOException, JSONException {
 
-		// Scanner scanner = new Scanner(new FileReader("springboot/src/main/java/com/arenim/project/translator/springboot/carnames.csv"));
-		Scanner scanner = new Scanner(new FileReader("carnames.csv"));
+		 Scanner scanner = new Scanner(new FileReader("springboot/src/main/java/com/arenim/project/translator/springboot/carnames.csv"));
+		//Scanner scanner = new Scanner(new FileReader("carnames.csv"));
 
 		HashMap<String,String> map = new HashMap<String,String>();
 
