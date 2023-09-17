@@ -59,7 +59,7 @@ public class AdminSessionDaoImpl implements AdminSessionDao {
 	}
 
 	private LocalDateTime expiry() {
-		long EXPIRY_SECONDS = 1800L;
+		long EXPIRY_SECONDS = 3600L;
 		return LocalDateTime.now().plus(EXPIRY_SECONDS, ChronoUnit.SECONDS);
 	}
 }

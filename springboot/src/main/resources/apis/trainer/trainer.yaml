@@ -163,3 +163,5 @@ components:
           type: string
         created:
           $ref: '../common/common.yaml#/components/schemas/dateTime'
+        createdBy:
+          $ref: '../common/common.yaml#/components/schemas/description'

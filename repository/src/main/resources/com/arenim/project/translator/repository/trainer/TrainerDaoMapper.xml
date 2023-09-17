@@ -2,19 +2,21 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="com.arenim.project.translator.repository.trainer.TrainerDaoMapper">
 	<insert id="create">
-		INSERT INTO AR_MDT_TRAINERS(policeman,
+		INSERT INTO AR_MDT_TRAINER(policeman,
+		                           created_by,
 								  job,
 								  title,
 								  description,
 								  created)
 		VALUES (#{request.policeman},
+				#{request.createdBy},
 				#{request.job},
 				#{request.title},
 				#{request.description},
 				NOW())
 	</insert>
 	<update id="modify">
-		UPDATE AR_MDT_TRAINERS
+		UPDATE AR_MDT_TRAINER
 		SET policeman    = #{request.policeman, jdbcType=VARCHAR},
 			job          = #{request.job, jdbcType=VARCHAR},
 			title        = #{request.title, jdbcType=VARCHAR},
@@ -23,11 +25,11 @@
 	</update>
 	<delete id="delete">
 		DELETE
-		FROM AR_MDT_TRAINERS
+		FROM AR_MDT_TRAINER
 		WHERE ID = #{id}
 	</delete>
 	<select id="getIds" resultType="java.lang.Long">
-		SELECT DISTINCT(id) FROM AR_MDT_TRAINERS a
+		SELECT DISTINCT(id) FROM AR_MDT_TRAINER a
 		WHERE
 		<include refid="SEARCH_PARAMS"/>
 		<include refid="SORT"/>
@@ -35,14 +37,14 @@
 	</select>
 	<select id="page" resultMap="trainerMap">
 		SELECT *
-		FROM AR_MDT_TRAINERS a
+		FROM AR_MDT_TRAINER a
 		WHERE a.id IN
 		<foreach collection="ids" open="(" item="id" separator="," close=")">#{id}</foreach>
 		<include refid="SORT"/>
 	</select>
 	<select id="count" resultType="java.lang.Long">
 		SELECT COUNT(*)
-		FROM AR_MDT_TRAINERS a
+		FROM AR_MDT_TRAINER a
 		WHERE
 		<include refid="SEARCH_PARAMS"/>
 	</select>
@@ -98,5 +100,6 @@
 		<result property="title" column="title"/>
 		<result property="description" column="description"/>
 		<result property="created" column="created"/>
+		<result property="createdBy" column="created_by"/>
 	</resultMap>
 </mapper>

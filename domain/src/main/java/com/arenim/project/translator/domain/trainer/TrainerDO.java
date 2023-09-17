@@ -8,17 +8,19 @@ public class TrainerDO {
 	private String job;
 	private String title;
 	private String description;
+	private String createdBy;
 	private LocalDateTime created;
 
 	public TrainerDO() {
 	}
 
-	public TrainerDO(Long id, String policeman, String job, String title, String description, LocalDateTime created) {
+	public TrainerDO(Long id, String policeman, String job, String title, String description, String createdBy, LocalDateTime created) {
 		this.id = id;
 		this.policeman = policeman;
 		this.job = job;
 		this.title = title;
 		this.description = description;
+		this.createdBy = createdBy;
 		this.created = created;
 	}
 
@@ -68,5 +70,13 @@ public class TrainerDO {
 
 	public void setCreated(LocalDateTime created) {
 		this.created = created;
+	}
+
+	public String getCreatedBy() {
+		return createdBy;
+	}
+
+	public void setCreatedBy(String createdBy) {
+		this.createdBy = createdBy;
 	}
 }

@@ -146,7 +146,7 @@
 			<foreach collection="param.jobs" item="joby" open="(" separator="," close=")">#{joby}</foreach>
 		</if>
 		<if test="param != null and param.firstName != null">
-			AND a.FIRSTNAME LIKE CONCAT('%',#{param.firstName},'%')
+			AND (a.FIRSTNAME LIKE CONCAT('%',#{param.firstName},'%') OR a.LASTNAME LIKE CONCAT('%',#{param.firstName},'%') OR CONCAT(a.FIRSTNAME, ' ', a.LASTNAME) LIKE CONCAT('%',#{param.firstName},'%') OR CONCAT(a.LASTNAME, ' ', a.FIRSTNAME) LIKE CONCAT('%',#{param.firstName},'%'))
 		</if>
 		<if test="param != null and param.oneId != null">
 			AND a.IDENTIFIER LIKE CONCAT('%',#{param.oneId},'%')

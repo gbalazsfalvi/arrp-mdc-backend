@@ -122,7 +122,7 @@
 		</if>
 
 		<if test="param != null and param.email != null">
-			AND a.EMAIL LIKE CONCAT('%',#{param.email},'%')
+			AND a.JOB LIKE CONCAT('%',#{param.email},'%')
 		</if>
 		<if test="param != null and param.usernames != null and param.usernames.size > 0">
 			AND (
