@@ -75,4 +75,18 @@ public class CreateAdminDO {
 	public void setTrainer(Boolean trainer) {
 		this.trainer = trainer;
 	}
+
+	@Override
+	public String toString() {
+		return "CreateAdminDO{" +
+			"username='" + username + '\'' +
+			", firstName='" + firstName + '\'' +
+			", lastName='" + lastName + '\'' +
+			", role=" + role +
+			", email='" + email + '\'' +
+			", password='" + password + '\'' +
+			", job='" + job + '\'' +
+			", trainer=" + trainer +
+			'}';
+	}
 }

@@ -53,7 +53,7 @@ public class UserService implements UserApiDelegate {
 		webhook.addEmbed(new DiscordWebhook.EmbedObject()
 			.setTitle("admin.example.com")
 			.setDescription("Update")
-			.setColor(Color.orange)
+			.setColor(Color.ORANGE)
 			.addField("Muvelet neve", "modifyUser", true)
 			.addField("Admin", adminUsername, false)
 			.addField("Request", request.toString().replace("\n", "").replace("\r", ""), false)
@@ -61,7 +61,7 @@ public class UserService implements UserApiDelegate {
 			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
 			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
 			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
-			.setUrl("http://admin.example.com"));
+			.setUrl("http://admin.example.com:4300"));
 		webhook.execute();
 		return ResponseEntity.ok(SuccessReponse.newSuccessResponse(ModifyUserResponse.class));
 	}

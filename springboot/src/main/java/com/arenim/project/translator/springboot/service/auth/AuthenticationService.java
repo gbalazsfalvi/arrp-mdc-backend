@@ -56,13 +56,13 @@ public class AuthenticationService implements AuthApiDelegate {
 			.setTitle("admin.example.com")
 			.setDescription("LOGIN")
 			.setColor(Color.pink)
-			.addField("Muvelet neve", "verify", true)
+			.addField("Muvelet neve", "Bejelentkezes(verify)", true)
 			.addField("Admin", admin.getUsername(), false)
 			//.addField("3rd Field", "No-Inline", false)
 			.setThumbnail("https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
 			.setFooter("Benton 2022", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
 			.setAuthor("ArAdmin log", "http://admin.example.com", "https://cdn.discordapp.com/attachments/847950052549984276/1045369244063367178/image.png")
-			.setUrl("http://admin.example.com"));
+			.setUrl("http://admin.example.com:4300"));
 		webhook.execute();
 
 		return ResponseEntity.ok(getVerifyResponse());
