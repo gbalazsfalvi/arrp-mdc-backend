@@ -119,4 +119,21 @@ public class FilesDO {
 	public void setHasSecretCode(Boolean hasSecretCode) {
 		this.hasSecretCode = hasSecretCode;
 	}
+
+	@Override
+	public String toString() {
+		return "FilesDO{" +
+			"id=" + id +
+			", policeman='" + policeman + '\'' +
+			", job='" + job + '\'' +
+			", secret=" + secret +
+			", title='" + title + '\'' +
+			", description='" + description + '\'' +
+			", created=" + created +
+			", lastModified=" + lastModified +
+			", modifiedBy='" + modifiedBy + '\'' +
+			", secretCode='" + secretCode + '\'' +
+			", hasSecretCode=" + hasSecretCode +
+			'}';
+	}
 }

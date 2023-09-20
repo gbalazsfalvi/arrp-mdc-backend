@@ -140,4 +140,23 @@ public class CreateInterventionDO {
 	public void setModifiedBy(String modifiedBy) {
 		this.modifiedBy = modifiedBy;
 	}
+
+	@Override
+	public String toString() {
+		return "CreateInterventionDO{" +
+			"id=" + id +
+			", idcard='" + idcard + '\'' +
+			", name='" + name + '\'' +
+			", job='" + job + '\'' +
+			", policeman='" + policeman + '\'' +
+			", type='" + type + '\'' +
+			", interventionDate=" + interventionDate +
+			", location='" + location + '\'' +
+			", title='" + title + '\'' +
+			", description='" + description + '\'' +
+			", result='" + result + '\'' +
+			", imageLink='" + imageLink + '\'' +
+			", modifiedBy='" + modifiedBy + '\'' +
+			'}';
+	}
 }

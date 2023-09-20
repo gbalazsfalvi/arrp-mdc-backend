@@ -139,4 +139,25 @@ public class AdminDO {
 	public void setTrainer(Boolean trainer) {
 		this.trainer = trainer;
 	}
+
+	@Override
+	public String toString() {
+		return "AdminDO{" +
+			"id=" + id +
+			", username='" + username + '\'' +
+			", firstName='" + firstName + '\'' +
+			", lastName='" + lastName + '\'' +
+			", fullName='" + fullName + '\'' +
+			", role=" + role +
+			", email='" + email + '\'' +
+			", created=" + created +
+			", passwordExpiry=" + passwordExpiry +
+			", password='" + password + '\'' +
+			", ownedPermissions=" + ownedPermissions +
+			", language='" + language + '\'' +
+			", theme='" + theme + '\'' +
+			", job='" + job + '\'' +
+			", trainer=" + trainer +
+			'}';
+	}
 }
