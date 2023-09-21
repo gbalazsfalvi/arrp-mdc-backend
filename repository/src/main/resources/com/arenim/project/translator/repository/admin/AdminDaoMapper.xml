@@ -91,7 +91,8 @@
 			LASTNAME  = #{admin.lastName, jdbcType=VARCHAR},
 			EMAIL     = #{admin.email, jdbcType=VARCHAR},
 			TRAINER     = #{admin.trainer, jdbcType=VARCHAR},
-			JOB     = #{admin.job, jdbcType=VARCHAR}
+			JOB     = #{admin.job, jdbcType=VARCHAR},
+		    ROLE = #{admin.role, jdbcType=VARCHAR}
 		WHERE ID = #{admin.id}
 	</update>
 	<update id="updateLanguage">
