@@ -174,13 +174,13 @@ components:
         interventionDate:
           $ref: '../common/common.yaml#/components/schemas/dateTime'
         location:
-          $ref: '../common/common.yaml#/components/schemas/description'
+          type: string
         title:
-          $ref: '../common/common.yaml#/components/schemas/description'
+          type: string
         description:
           type: string
         result:
-          $ref: '../common/common.yaml#/components/schemas/description'
+          type: string
         imageLink:
           type: string
         modifiedBy:
@@ -203,13 +203,13 @@ components:
         interventionDate:
           $ref: '../common/common.yaml#/components/schemas/dateTime'
         location:
-          $ref: '../common/common.yaml#/components/schemas/description'
+          type: string
         title:
-          $ref: '../common/common.yaml#/components/schemas/description'
+          type: string
         description:
           type: string
         result:
-          $ref: '../common/common.yaml#/components/schemas/description'
+          type: string
         imageLink:
           type: string
         modifiedBy:
