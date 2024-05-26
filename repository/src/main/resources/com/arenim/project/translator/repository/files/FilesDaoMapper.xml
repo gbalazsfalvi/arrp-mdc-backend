@@ -105,7 +105,7 @@
 			AND a.secret = #{param.secret}
 		</if>
 		<if test="param != null and param.title != null">
-			AND a.title LIKE CONCAT('%',#{param.title},'%')
+			AND a.title LIKE CONCAT('%',#{param.title},'%') AND a.secret IS FALSE
 		</if>
 	</sql>
 
