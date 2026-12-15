@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+	<mappers>
+		<mapper class="hu.balazsfalvi.arrp.mdc.repository.admin.AdminDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.mdc.repository.auth.AdminSessionDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.mdc.repository.user.UserDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.mdc.repository.banlist.BanListDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.mdc.repository.jobs.JobDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.mdc.repository.jobgrades.JobGradesDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.mdc.repository.cars.CarDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.mdc.repository.bank.BankDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.mdc.repository.inventory.InventoryDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.mdc.repository.duty.DutyDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.mdc.repository.carshop.CarShopDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.mdc.repository.intervention.InterventionDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.mdc.repository.files.FilesDaoMapper"/>
+		<mapper class="hu.balazsfalvi.arrp.mdc.repository.trainer.TrainerDaoMapper"/>
+	</mappers>
+</configuration>

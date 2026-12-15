@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="hu.balazsfalvi.arrp.mdc.repository.files.FilesDaoMapper">
+
+
+	<resultMap id="filesMap" type="hu.balazsfalvi.arrp.mdc.domain.files.FilesDO">
+		<id property="id" column="id"/>
+		<result property="policeman" column="policeman"/>
+		<result property="job" column="job"/>
+		<result property="secret" column="secret"/>
+		<result property="title" column="title"/>
+		<result property="description" column="description"/>
+		<result property="created" column="created"/>
+		<result property="lastModified" column="lastmodified"/>
+		<result property="modifiedBy" column="modified_by"/>
+		<result property="hasSecretCode" column="hasSecretCode"/>
+		<result property="secretCode" column="title"/>
+	</resultMap>
+	<insert id="create">
+		INSERT INTO AR_MDT_FILES (policeman,
+								  job,
+								  secret,
+								  title,
+								  description,
+								  created,
+								  secretcode)
+		VALUES (#{request.policeman},
+				#{request.job},
+				#{request.secret},
+				#{request.title},
+				#{request.description},
+				NOW(),
+				#{request.secretCode})
+	</insert>
+	<update id="modify">
+		UPDATE AR_MDT_FILES
+		SET policeman    = #{request.policeman, jdbcType=VARCHAR},
+			job          = #{request.job, jdbcType=VARCHAR},
+			secret       = #{request.secret, jdbcType=VARCHAR},
+			secretcode   = #{request.secretCode, jdbcType=VARCHAR},
+			title        = #{request.title, jdbcType=VARCHAR},
+			description  = #{request.description, jdbcType=VARCHAR},
+			lastmodified = NOW(),
+			modified_by  = #{request.modifiedBy, jdbcType=VARCHAR}
+		WHERE ID = #{request.id}
+	</update>
+	<update id="modifyCode">
+		UPDATE AR_MDT_FILES SET secretcode = #{code} WHERE ID = #{id}
+	</update>
+	<delete id="delete">
+		DELETE
+		FROM AR_MDT_FILES
+		WHERE ID = #{id}
+	</delete>
+	<select id="getIds" resultType="java.lang.Long">
+		SELECT DISTINCT(id) FROM AR_MDT_FILES a
+		WHERE
+		<include refid="SEARCH_PARAMS"/>
+		<include refid="SORT"/>
+		LIMIT ${page.pageNumber * page.pageSize},#{page.pageSize}
+	</select>
+	<select id="page" resultMap="filesMap">
+		SELECT *,
+		CASE
+		WHEN a.secretcode IS NOT NULL THEN 1
+		ELSE 0
+		END AS hasSecretCode
+		FROM AR_MDT_FILES a
+		WHERE a.id IN
+		<foreach collection="ids" open="(" item="id" separator="," close=")">#{id}</foreach>
+		<include refid="SORT"/>
+	</select>
+
+	<select id="count" resultType="java.lang.Long">
+		SELECT COUNT(*)
+		FROM AR_MDT_FILES a
+		WHERE
+		<include refid="SEARCH_PARAMS"/>
+	</select>
+	<select id="isSecret" resultType="java.lang.Boolean">
+		SELECT COUNT(*) > 0
+		FROM AR_MDT_FILES
+		WHERE id = #{id}
+		  AND secretcode IS NOT NULL
+	</select>
+	<select id="isCodeValid" resultType="java.lang.Boolean">
+		SELECT COUNT(*) > 0
+		FROM AR_MDT_FILES
+		WHERE id = #{id}
+		  AND (secretcode = #{code} OR secretcode IS NULL)
+	</select>
+
+	<sql id="SEARCH_PARAMS">
+		1=1
+		<if test="param != null and param.id != null">
+			AND a.id LIKE CONCAT('%',#{param.id},'%')
+		</if>
+		<if test="param != null and param.policeman != null">
+			AND a.policeman LIKE CONCAT('%',#{param.policeman},'%')
+		</if>
+		<if test="param != null and param.job != null">
+			AND a.job LIKE CONCAT('%',#{param.job},'%')
+		</if>
+		<if test="param != null and param.secret != null">
+			AND a.secret = #{param.secret}
+		</if>
+		<if test="param != null and param.title != null">
+			AND a.title LIKE CONCAT('%',#{param.title},'%') AND a.secret IS FALSE
+		</if>
+	</sql>
+
+	<sql id="SORT">
+		<if test="page != null and page.sortOrder != null and page.sortOrder.orderBy != null">
+			<choose>
+				<when test="page.sortOrder.orderBy == 'id'">
+					ORDER BY a.id
+				</when>
+				<when test="page.sortOrder.orderBy == 'policeman'">
+					ORDER BY a.policeman
+				</when>
+				<when test="page.sortOrder.orderBy == 'job'">
+					ORDER BY a.job
+				</when>
+				<when test="page.sortOrder.orderBy == 'secret'">
+					ORDER BY a.secret
+				</when>
+				<when test="page.sortOrder.orderBy == 'title'">
+					ORDER BY a.title
+				</when>
+				<when test="page.sortOrder.orderBy == 'created'">
+					ORDER BY a.created
+				</when>
+				<when test="page.sortOrder.orderBy == 'lastModified'">
+					ORDER BY a.lastmodified
+				</when>
+			</choose>
+		</if>
+
+		<choose>
+			<when test="page.sortOrder.direction == 'asc' or page.sortOrder.direction == 'ASC'">ASC</when>
+			<when test="page.sortOrder.direction == 'desc' or page.sortOrder.direction == 'DESC'">DESC</when>
+		</choose>
+
+	</sql>
+
+
+</mapper>
